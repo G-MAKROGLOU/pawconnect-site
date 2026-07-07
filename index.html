@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawConnect: όλες οι υπηρεσίες για το κατοικίδιό σου</title>
+<meta name="description" content="PawConnect: κτηνίατροι, pet shops, φύλαξη, ξενοδοχεία και lost & found για κατοικίδια, όλα σε μία εφαρμογή, σε όλη την Ελλάδα. A pet services marketplace for Greece.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: oklch(0.965 0.014 78);
+    --cream-deep: oklch(0.93 0.022 74);
+    --ink: oklch(0.24 0.012 55);
+    --ink-soft: oklch(0.42 0.014 55);
+    --rust: oklch(0.62 0.145 38);
+    --rust-deep: oklch(0.54 0.15 36);
+    --sun: oklch(0.85 0.11 85);
+    --sage: oklch(0.72 0.06 150);
+    --paper: oklch(0.985 0.008 80);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Fira Sans", system-ui, -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .wordmark { font-family: "Comfortaa", "Fira Sans", system-ui, sans-serif; }
+  em { font-style: italic; color: var(--rust); }
+  a { color: var(--rust-deep); }
+
+  .shell { max-width: 1100px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+
+  /* header */
+  header { padding: clamp(20px, 3.5vw, 36px) 0; }
+  header .shell { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .wordmark { font-size: 1.35rem; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+  .wordmark span { color: var(--rust); }
+  .header-cta {
+    font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    color: var(--ink); background: var(--sun);
+    padding: 10px 20px; border-radius: 999px;
+  }
+
+  /* hero */
+  .hero { padding: clamp(24px, 5vw, 72px) 0 clamp(48px, 7vw, 96px); }
+  .hero .shell { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--rust-deep); margin-bottom: 20px;
+  }
+  .kicker::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--rust); }
+  .hero h1 {
+    font-size: clamp(2.1rem, 5.4vw, 3.9rem);
+    line-height: 1.14; font-weight: 700; letter-spacing: -0.015em;
+    margin-bottom: 22px; max-width: 14ch;
+  }
+  .hero p.lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--ink-soft); max-width: 46ch; margin-bottom: 32px; }
+  .hero p.lede strong { color: var(--ink); font-weight: 600; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .cta-soon {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--ink); color: var(--paper);
+    font-weight: 600; font-size: 1rem;
+    padding: 15px 28px; border-radius: 999px;
+  }
+  .cta-soon .paw { font-size: 1.1rem; }
+  .cta-note { font-size: 0.92rem; color: var(--ink-soft); }
+  .cta-note a { font-weight: 600; }
+
+  /* phone stack */
+  .phones { position: relative; display: flex; justify-content: center; min-height: 480px; }
+  .phone {
+    width: min(240px, 58vw); border-radius: 28px; overflow: hidden;
+    border: 6px solid var(--ink);
+    box-shadow: 0 24px 48px -18px oklch(0.24 0.012 55 / 0.35);
+    background: var(--ink);
+  }
+  .phone img { display: block; width: 100%; height: auto; }
+  .phone-a { transform: rotate(-5deg) translateX(-34px); z-index: 2; }
+  .phone-b { transform: rotate(4deg) translate(34px, 44px); position: absolute; z-index: 1; }
+
+  /* marquee strip */
+  .strip {
+    background: var(--rust); color: var(--paper);
+    padding: 14px 0; overflow: hidden; white-space: nowrap;
+    font-family: "Comfortaa", sans-serif; font-weight: 700; font-size: 1rem;
+    transform: rotate(-1.2deg) scale(1.02);
+  }
+  .strip-inner { display: inline-block; animation: slide 28s linear infinite; }
+  .strip span { margin: 0 22px; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* features */
+  .features { padding: clamp(56px, 9vw, 120px) 0 clamp(30px, 5vw, 60px); }
+  .feature {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px); align-items: center;
+    padding: clamp(28px, 4vw, 56px) 0;
+  }
+  .feature:nth-child(even) .feature-art { order: -1; }
+  .feature h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.2; margin-bottom: 14px; letter-spacing: -0.01em; }
+  .feature p { color: var(--ink-soft); max-width: 52ch; }
+  .feature p b { color: var(--ink); font-weight: 600; }
+  .feature-tag {
+    display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--rust-deep); background: oklch(0.62 0.145 38 / 0.12);
+    padding: 5px 14px; border-radius: 999px; margin-bottom: 16px;
+  }
+  .feature-art {
+    aspect-ratio: 5 / 3.4; border-radius: 24px; position: relative; overflow: hidden;
+    display: grid; place-items: center;
+  }
+  .art-map { background: var(--cream-deep); }
+  .art-book { background: var(--sun); }
+  .art-review { background: var(--sage); }
+  .art-emoji { font-size: clamp(3.4rem, 7vw, 5.2rem); filter: drop-shadow(0 10px 14px oklch(0.24 0.012 55 / 0.18)); }
+  .art-pin {
+    position: absolute; font-family: "Comfortaa", sans-serif; font-weight: 700;
+    background: var(--paper); color: var(--ink); font-size: 0.82rem;
+    padding: 8px 16px; border-radius: 999px;
+    box-shadow: 0 8px 18px -8px oklch(0.24 0.012 55 / 0.3);
+  }
+
+  /* lost & found: ink band */
+  .lost {
+    background: var(--ink); color: var(--cream);
+    padding: clamp(56px, 9vw, 110px) 0;
+    border-radius: clamp(24px, 4vw, 44px);
+    margin: clamp(28px, 5vw, 56px) clamp(12px, 2.5vw, 28px);
+  }
+  .lost .shell { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .lost h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); font-weight: 700; line-height: 1.25; margin-bottom: 18px; }
+  .lost h2 em { color: var(--sun); }
+  .lost p { color: oklch(0.83 0.015 75); max-width: 52ch; line-height: 1.75; }
+  .lost-badge {
+    justify-self: center; text-align: center;
+    background: oklch(0.30 0.02 50); border-radius: 28px;
+    padding: clamp(24px, 3.5vw, 44px) clamp(28px, 4vw, 52px);
+    transform: rotate(2.5deg);
+  }
+  .lost-badge .big { font-size: clamp(2.6rem, 6vw, 4rem); display: block; margin-bottom: 8px; }
+  .lost-badge .lbl { font-family: "Comfortaa", sans-serif; font-weight: 700; color: var(--sun); font-size: 1.05rem; }
+
+  /* contact */
+  .contact { padding: clamp(64px, 10vw, 130px) 0; text-align: center; }
+  .contact h2 { font-size: clamp(1.7rem, 3.8vw, 2.7rem); font-weight: 700; margin-bottom: 16px; letter-spacing: -0.01em; }
+  .contact p { color: var(--ink-soft); max-width: 52ch; margin: 0 auto 28px; }
+  .contact .mail {
+    display: inline-block; font-family: "Comfortaa", sans-serif; font-weight: 700;
+    font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+    color: var(--paper); background: var(--rust); text-decoration: none;
+    padding: 16px 32px; border-radius: 999px;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s;
+  }
+  .contact .mail:hover { transform: translateY(-3px) rotate(-1deg); background: var(--rust-deep); }
+
+  /* footer */
+  footer { background: var(--cream-deep); padding: 36px 0; }
+  footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; font-size: 0.9rem; color: var(--ink-soft); }
+  footer nav { display: flex; gap: 22px; }
+  footer a { color: var(--ink-soft); }
+
+  /* entrance motion */
+  .reveal { opacity: 0; transform: translateY(22px); animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .reveal.d1 { animation-delay: 0.08s; } .reveal.d2 { animation-delay: 0.18s; } .reveal.d3 { animation-delay: 0.3s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; animation: none; }
+    .strip-inner { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 800px) {
+    .hero .shell, .lost .shell, .feature { grid-template-columns: 1fr; }
+    .feature:nth-child(even) .feature-art { order: 0; }
+    .phones { min-height: 0; margin-top: 8px; }
+    .phone-b { display: none; }
+    .phone-a { transform: rotate(-3deg); }
+    .lost-badge { justify-self: start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="shell">
+    <a class="wordmark" href="/">PawConnect<span> 🐾</span></a>
+    <a class="header-cta" href="mailto:hello@pawconnect.rest">Επικοινωνία</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="shell">
+      <div>
+        <p class="kicker reveal">Pet services · <span lang="en">made in Greece</span></p>
+        <h1 class="reveal d1">Όλα για το <em>κατοικίδιό</em> σου, σε μία εφαρμογή.</h1>
+        <p class="lede reveal d2">
+          Κτηνίατροι, pet shops, φύλαξη, ξενοδοχεία και grooming σε όλη την Ελλάδα.
+          Βρες τους στον χάρτη, κλείσε ραντεβού, πλήρωσε με ασφάλεια.
+          <strong>Χωρίς τηλέφωνα, χωρίς Facebook groups.</strong>
+        </p>
+        <div class="cta-row reveal d3">
+          <span class="cta-soon"><span class="paw">🐾</span> Η εφαρμογή έρχεται σύντομα</span>
+          <span class="cta-note">Θες να μάθεις πρώτος; <a href="mailto:hello@pawconnect.rest">Γράψε μας</a></span>
+        </div>
+      </div>
+      <div class="phones reveal d2" aria-label="Στιγμιότυπα από την εφαρμογή PawConnect">
+        <div class="phone phone-a">
+          <img src="assets/app-screen-0.png" alt="Η οθόνη καλωσορίσματος της εφαρμογής PawConnect: όλες οι υπηρεσίες για το κατοικίδιό σου, σε μία εφαρμογή" width="1080" height="2340" loading="eager">
+        </div>
+        <div class="phone phone-b">
+          <img src="assets/app-screen-1.png" alt="Η οθόνη εισόδου της εφαρμογής PawConnect στα ελληνικά" width="1080" height="2340" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-inner">
+      <span>Κτηνίατροι</span><span>·</span><span>Pet shops</span><span>·</span><span>Φύλαξη</span><span>·</span><span>Ξενοδοχεία</span><span>·</span><span>Grooming</span><span>·</span><span>Lost &amp; Found</span><span>·</span><span>Αξιολογήσεις</span><span>·</span>
+      <span>Κτηνίατροι</span><span>·</span><span>Pet shops</span><span>·</span><span>Φύλαξη</span><span>·</span><span>Ξενοδοχεία</span><span>·</span><span>Grooming</span><span>·</span><span>Lost &amp; Found</span><span>·</span><span>Αξιολογήσεις</span><span>·</span>
+    </div>
+  </div>
+
+  <section class="features">
+    <div class="shell">
+      <article class="feature">
+        <div>
+          <span class="feature-tag">Ανακάλυψη</span>
+          <h2>Ό,τι χρειάζεται το ζωάκι σου, στον χάρτη γύρω σου.</h2>
+          <p>Άνοιξε τον χάρτη και δες <b>ποιοι επαγγελματίες είναι κοντά σου</b>: κτηνίατροι, καταστήματα, φύλαξη, grooming. Με προφίλ, υπηρεσίες και τιμές, πριν καν σηκώσεις τηλέφωνο.</p>
+        </div>
+        <div class="feature-art art-map">
+          <span class="art-emoji" aria-hidden="true">🗺️</span>
+          <span class="art-pin" style="top: 14%; left: 12%; transform: rotate(-4deg);">🐶 Κτηνίατρος · 400μ</span>
+          <span class="art-pin" style="bottom: 16%; right: 10%; transform: rotate(3deg);">✂️ Grooming · 1.2χλμ</span>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div>
+          <span class="feature-tag">Κρατήσεις &amp; πληρωμές</span>
+          <h2>Κλείσε ραντεβού και πλήρωσε από τον καναπέ.</h2>
+          <p>Διάλεξε υπηρεσία, μέρα και ώρα, και πλήρωσε <b>με ασφάλεια μέσα από την εφαρμογή</b>. Ο επαγγελματίας επιβεβαιώνει, εσύ απλώς εμφανίζεσαι (με το ζωάκι).</p>
+        </div>
+        <div class="feature-art art-book">
+          <span class="art-emoji" aria-hidden="true">📅</span>
+          <span class="art-pin" style="top: 18%; right: 14%; transform: rotate(4deg);">Τρίτη 10:00 ✔</span>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div>
+          <span class="feature-tag">Κοινότητα</span>
+          <h2>Αξιολογήσεις από ανθρώπους σαν εσένα.</h2>
+          <p>Σχόλια και βαθμολογίες <b>μόνο από πραγματικές επισκέψεις</b>: για να αξιολογήσεις μια επιχείρηση πρέπει πρώτα να έχεις ολοκληρώσει ραντεβού. Χωρίς ψεύτικες κριτικές.</p>
+        </div>
+        <div class="feature-art art-review">
+          <span class="art-emoji" aria-hidden="true">⭐</span>
+          <span class="art-pin" style="bottom: 18%; left: 14%; transform: rotate(-3deg);">«Ο Μαξ βγήκε χαρούμενος!»</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="lost">
+    <div class="shell">
+      <div>
+        <h2>Χάθηκε ζωάκι; <em>Όλη η γειτονιά ψάχνει μαζί σου.</em></h2>
+        <p>
+          Το Lost &amp; Found του PawConnect είναι ένας κοινός χάρτης για χαμένα και αδέσποτα ζώα.
+          Δημοσίευσε αναφορά με φωτογραφία και τοποθεσία, στείλε μήνυμα σε όποιον βρήκε ή είδε το ζωάκι,
+          και κλείσε την υπόθεση όταν γυρίσει σπίτι. Γιατί κανένα ζωάκι δεν πρέπει να μένει χαμένο
+          σε σχόλια του Facebook.
+        </p>
+      </div>
+      <div class="lost-badge">
+        <span class="big" aria-hidden="true">🐕‍🦺</span>
+        <span class="lbl">Lost &amp; Found<br>σε όλη την Ελλάδα</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="shell">
+      <h2>Έρχεται σύντομα στο κινητό σου.</h2>
+      <p>
+        Η εφαρμογή PawConnect βρίσκεται στα τελευταία στάδια ανάπτυξης και έρχεται σύντομα σε App Store και Google Play.
+        Για ερωτήσεις, συνεργασίες, ή αν είσαι επαγγελματίας και θες να μπεις στην πλατφόρμα από τους πρώτους:
+      </p>
+      <a class="mail" href="mailto:hello@pawconnect.rest">hello@pawconnect.rest</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="shell">
+    <span>© 2026 PawConnect · Με ❤️ για τα κατοικίδια στην Ελλάδα</span>
+    <nav>
+      <a href="privacy.html">Πολιτική απορρήτου</a>
+      <a href="mailto:hello@pawconnect.rest">Επικοινωνία</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
